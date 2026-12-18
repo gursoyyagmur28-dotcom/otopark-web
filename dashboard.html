@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<!-- Sayfanın dilini Türkçe olarak ayarlar -->
+<html lang="tr">
+<head>
+  <!-- UTF-8 karakter setini tanımlar -->
+  <meta charset="UTF-8">
+  <!-- Duyarlı (responsive) görünüm için viewport ayarı -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- Tarayıcı sekme başlığı -->
+  <title>NetPark</title>
+  <!-- Ana stil dosyasını sayfa başlığına ekler -->
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <!-- Üst bilgi ve işlem çubuğu -->
+  <header class="topbar">
+    <div>
+      <!-- Marka adı -->
+      <strong>NetPark</strong>
+      <!-- Giriş yapan kullanıcının adı/unvanı ve rolünün yazdırıldığı alan -->
+      <div id="user-info" class="small"></div>
+    </div>
+    <div class="row">
+      <!-- Tüm verileri sunucudan yeniden çeken yenile butonu -->
+      <button id="refresh-btn" class="btn small" title="Yenile">⟳ Yenile</button>
+      <!-- Oturumu kapatıp index.html'e döndüren çıkış butonu -->
+      <button id="logout-btn" class="btn small danger">Çıkış Yap</button>
+    </div>
+  </header>
+
+  <!-- Görünümler (sekmeler) arası geçiş menüsü -->
+  <nav class="tabs">
+    <button class="tab active" data-view="overview">🏠 Panel</button>
+    <button class="tab" data-view="grid">🅿️ Kroki</button>
+    <button class="tab" data-view="vehicles">🚗 Araçlar</button>
+    <button class="tab" data-view="invoices">🧾 Faturalar</button>
+    <button class="tab" data-view="revenue">💰 Finans</button>
+  </nav>
+
+  <!-- Ana sayfa içerik kapsayıcısı -->
+  <main>
+    <!-- 1. GÖRÜNÜM: Panel (Genel bakış, kamera ve hızlı giriş butonları) -->
+    <section id="view-overview" class="view active">
+      <!-- Özet istatistik kartlarının doldurulduğu alan -->
+      <div id="stats" class="stats"></div>
+
+      <!-- Canlı kamera ve yanındaki aksiyon butonlarını yan yana/alt alta düzenleyen satır -->
+      <div class="camera-stage-row">
+        <div class="camera-column">
+          <h3 class="camera-title">📷 Canlı Plaka Kamerası</h3>
+          <!-- Kamera video akışının gösterildiği kutu -->
+          <div id="live-camera-box" class="camera-box-square">
+            <video id="live-camera-video" autoplay playsinline muted></video>
+          </div>
+          <!-- Kamera durum/algılama mesajlarının gösterildiği metin alanı -->
+          <div id="live-camera-status" class="muted small" style="margin-top: -15px;">Kamera başlatılıyor...</div>
+        </div>
+
+        <!-- Kamera sağındaki/altındaki tarama ve araç giriş butonları -->
+        <div class="camera-side-actions">
+          <!-- Veri setindeki hazır görsellerden plaka tarama modalını açar -->
+          <button id="anpr-btn" type="button" class="btn">🔍 Veri Setinden Plaka Tara</button>
+
+          <!-- Binek ve Kamyon giriş modalını doğrudan ilgili türle açan butonlar -->
+          <div class="entry-split-group">
+            <button id="new-binek-entry-btn" type="button" class="btn primary" data-vehicle-type="binek">+ Binek Girişi</button>
+            <button id="new-kamyon-entry-btn" type="button" class="btn primary" data-vehicle-type="kamyon">+ Kamyon Girişi</button>
+            <!-- Gizli tutulan genel giriş tetikleyici butonu -->
+            <button id="new-entry-btn" type="button" class="hidden">+ Yeni Araç Girişi</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. GÖRÜNÜM: Kat Planı / Kroki (Tüm park slotları) -->
+    <section id="view-grid" class="view">
+      <h2>🅿️ Kat Planı</h2>
+      <p class="muted small"></p>
+      <!-- Slot kutularının dashboard.js ile render edildiği kapsayıcı -->
+      <div id="grid" class="slot-rows"></div>
+    </section>
+
+    <!-- 3. GÖRÜNÜM: Aktif Araçlar ve Filtreleri -->
+    <section id="view-vehicles" class="view">
+      <h2>Aktif Araçlar</h2>
+      <div class="filter-box">
+        <div class="filter-grid">
+          <!-- Plaka filtresi -->
+          <div>
+            <label for="v-filter-plate">Plaka</label>
+            <input id="v-filter-plate" type="text">
+          </div>
+          <!-- Marka filtresi -->
+          <div>
+            <label for="v-filter-model">Marka</label>
+            <input id="v-filter-model" type="text">
+          </div>
+          <!-- Araç türü (Binek / Kamyon) filtresi -->
+          <div>
+            <label for="v-filter-type">Araç Türü</label>
+            <select id="v-filter-type">
+              <option value="">Tümü</option>
+              <option value="Binek">Binek</option>
+              <option value="Kamyon">Kamyon</option>
+            </select>
+          </div>
+          <!-- Giriş tarihi filtresi -->
+          <div>
+            <label for="v-filter-date">Giriş Tarihi</label>
+            <input id="v-filter-date" type="date">
+          </div>
+          <!-- Giriş saati filtresi -->
+          <div>
+            <label for="v-filter-time">Giriş Saati</label>
+            <input id="v-filter-time" type="time">
+          </div>
+        </div>
+        <!-- Hızlı tarih/saat ve temizleme butonları -->
+        <div class="row" style="margin-top: 10px;">
+          <button id="v-filter-today" type="button" class="btn small">Bugün</button>
+          <button id="v-filter-now-hour" type="button" class="btn small">Bu Saat</button>
+          <button id="v-filter-clear" type="button" class="btn small">Filtreyi Temizle</button>
+        </div>
+      </div>
+      <!-- Aktif araçlar tablosunun basıldığı alan -->
+      <div id="vehicle-list" class="list"></div>
+    </section>
+
+    <!-- 4. GÖRÜNÜM: Faturalar ve Filtreleri -->
+    <section id="view-invoices" class="view">
+      <h2>Faturalar</h2>
+      <div class="filter-box">
+        <div class="filter-grid">
+          <!-- Fatura numarası filtresi -->
+          <div>
+            <label for="i-filter-no">Fatura No</label>
+            <input id="i-filter-no" type="text">
+          </div>
+          <!-- Fatura plakası filtresi -->
+          <div>
+            <label for="i-filter-plate">Plaka</label>
+            <input id="i-filter-plate" type="text">
+          </div>
+          <!-- Fatura tarihi filtresi -->
+          <div>
+            <label for="i-filter-date">Fatura Tarihi</label>
+            <input id="i-filter-date" type="date">
+          </div>
+          <!-- Fatura saati filtresi -->
+          <div>
+            <label for="i-filter-time">Fatura Saati</label>
+            <input id="i-filter-time" type="time">
+          </div>
+          <!-- Ödeme yöntemi filtresi -->
+          <div>
+            <label for="i-filter-pay">Ödeme Türü</label>
+            <select id="i-filter-pay">
+              <option value="">Tümü</option>
+              <option value="Kredi Kartı / POS">Kredi Kartı</option>
+              <option value="Nakit">Nakit</option>
+              <option value="FAST / Havale">FAST / Havale</option>
+            </select>
+          </div>
+        </div>
+        <!-- Fatura hızlı filtre ve temizleme butonları -->
+        <div class="row" style="margin-top: 10px;">
+          <button id="i-filter-today" type="button" class="btn small">Bugün</button>
+          <button id="i-filter-now-hour" type="button" class="btn small">Bu Saat</button>
+          <button id="i-filter-clear" type="button" class="btn small">Filtreyi Temizle</button>
+        </div>
+      </div>
+      <!-- Faturalar tablosunun basıldığı alan -->
+      <div id="invoice-list" class="list"></div>
+    </section>
+
+    <!-- 5. GÖRÜNÜM: Finans & Ücretlendirme (Yönetici görünümü) -->
+    <section id="view-revenue" class="view">
+      <h2>Finans &amp; Ücretlendirme</h2>
+
+      <!-- Saatlik tarife özeti ve yönetici güncelleme formu -->
+      <div id="tariff-panel" class="tariff-box">
+        <h3>🏷️ Saatlik Ücretlendirme</h3>
+        <div id="tariff-summary" class="row" style="margin-bottom: 10px;"></div>
+        <div id="tariff-admin-form" class="hidden">
+          <div class="filter-grid">
+            <div>
+              <label for="t-binek">Binek Saatlik Ücret (₺)</label>
+              <input id="t-binek" type="number" step="0.5" min="1">
+            </div>
+            <div>
+              <label for="t-kamyon">Kamyon Saatlik Ücret (₺)</label>
+              <input id="t-kamyon" type="number" step="0.5" min="1">
+            </div>
+          </div>
+          <div class="row" style="margin-top: 10px;">
+            <button id="save-tariff-btn" type="button" class="btn primary small">Ücretlendirmeyi Güncelle</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Dönemsel ciro istatistik kartları -->
+      <h3>📈 Ciro Raporu</h3>
+      <div id="revenue" class="stats"></div>
+
+      <div id="dolulukUyarisi" style="display: none; color: #b45309; background: #fef3c7; padding: 10px; border-radius: 6px; margin-bottom: 10px;">
+  Uyarı: Otopark doluluğu %20'nin altında!
+</div>
+
+      <!-- Son 4 aylık ciro kırılımı ve toplamı -->
+      <section class="revenue-4m-section" id="revenue-4m-box">
+        <div class="revenue-4m-header">
+          <h3>📊 Son 4 Aylık Ciro</h3>
+          <span class="revenue-4m-total" id="revenue-4m-total">0,00 ₺</span>
+        </div>
+        <div class="revenue-4m-grid" id="revenue-4m-grid"></div>
+      </section>
+
+      <!-- Faturaları CSV/Excel uyumlu dosya olarak indirme butonu -->
+      <button id="report-btn" class="btn primary">Faturaların Excel Rapor Dökümünü Al</button>
+    </section>
+  </main>
+
+  <!-- Dinamik modal pencerelerin oluşturulduğu kök alan -->
+  <div id="modal-root"></div>
+  <!-- Yazdırma (@media print) sırasında fatura içeriğinin yerleştirildiği alan -->
+  <div id="print-area"></div>
+  <!-- Sağ altta çıkan kısa bildirim (toast) kutusu -->
+  <div id="toast" class="toast hidden"></div>
+
+  <!-- API ve panel ana betiklerini yükler -->
+  <script src="js/api.js"></script>
+  <script src="js/dashboard.js"></script>
+</body>
+</html>

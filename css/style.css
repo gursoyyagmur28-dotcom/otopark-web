@@ -1,0 +1,1153 @@
+/* Tema değişkenleri: Kurumsal işletme paleti (varsayılan ve açık mod) */
+:root,
+[data-theme="light"] {
+  /* Ana sayfa arka plan rengi */
+  --bg-page: #f1f5f9;
+  /* Üst bar, sekme ve panel yüzey rengi */
+  --bg-surface: #ffffff;
+  /* Kart, tablo ve buton arka plan rengi */
+  --bg-card: #ffffff;
+  /* Form giriş alanlarının (input/select/textarea) arka plan rengi */
+  --bg-input: #f8fafc;
+  /* Üzerine gelindiğinde (hover) arka plan rengi */
+  --bg-hover: #e2e8f0;
+  /* Kenarlık (border) rengi */
+  --border-color: #cbd5e1;
+  /* Birincil (ana) metin rengi */
+  --text-primary: #0f172a;
+  /* İkincil / soluk metin rengi */
+  --text-secondary: #475569;
+  /* Birincil vurgu rengi (ana butonlar) */
+  --accent: #73a7fc;
+  /* Birincil vurgu renginin hover hali */
+  --accent-hover: #73a7fc;
+  /* Boş park slotu arka plan rengi (açık tema) */
+  --slot-free-bg: #14da60;
+  /* Boş park slotu kenarlık rengi */
+  --slot-free-border: #066129;
+  /* Boş park slotu yazı rengi */
+  --slot-free-text: #ffffff;
+  /* Dolu park slotu arka plan rengi (açık tema) */
+  --slot-occ-bg: #f51212;
+  /* Dolu park slotu kenarlık rengi */
+  --slot-occ-border: #f51212;
+  /* Dolu park slotu yazı rengi */
+  --slot-occ-text: #ffffff;
+}
+
+/* Koyu (dark) tema renk değişkenleri */
+[data-theme="dark"] {
+  --bg-page: #0f172a;
+  --bg-surface: #1e293b;
+  --bg-card: #1e293b;
+  --bg-input: #0f172a;
+  --bg-hover: #334155;
+  --border-color: #334155;
+  --text-primary: #f8fafc;
+  --text-secondary: #94a3b8;
+  --accent: #73a7fc;
+  --accent-hover: #73a7fc;
+  /* Koyu temada boş ve dolu slot renkleri */
+  --slot-free-bg: #15803d;
+  --slot-free-border: #22c55e;
+  --slot-free-text: #ffffff;
+  --slot-occ-bg: #b91c1c;
+  --slot-occ-border: #ef4444;
+  --slot-occ-text: #ffffff;
+}
+
+/* Tüm elemanlarda kutu boyutlandırmasını border-box yapar (padding ve border genişliğe dahil edilir) */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+/* Sayfa gövdesi yazı tipi, renkleri ve tema geçiş animasyonu */
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  background-color: var(--bg-page);
+  color: var(--text-primary);
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+/* Elemanları zorla gizlemek için yardımcı sınıf */
+.hidden {
+  display: none !important;
+}
+
+/* İkincil/açıklayıcı metin rengi */
+.muted {
+  color: var(--text-secondary);
+}
+
+/* Küçük puntolu metin boyutu */
+.small {
+  font-size: 0.82rem;
+}
+
+/* Yatay esnek (flex) satır düzeni */
+.row {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+/* Satır içindeki elemanları yatayda ortalar */
+.row.center {
+  justify-content: center;
+}
+
+/* Standart buton görünümü */
+.btn {
+  padding: 8px 14px;
+  border-radius: 8px;
+  border: 1px solid var(--border-color);
+  background-color: var(--bg-card);
+  color: var(--text-primary);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+/* Buton üzerine gelindiğinde arka planı değiştirir */
+.btn:hover {
+  background-color: var(--bg-hover);
+}
+
+/* Küçük boyutlu buton */
+.btn.small {
+  padding: 6px 10px;
+  font-size: 0.82rem;
+}
+
+/* Birincil (vurgu) buton stili */
+.btn.primary {
+  background-color: var(--accent);
+  border-color: var(--accent);
+  color: #ffffff;
+}
+
+/* Birincil buton hover durumu */
+.btn.primary:hover {
+  background-color: var(--accent-hover);
+  border-color: var(--accent-hover);
+}
+
+/* Tam genişlikte blok buton */
+.btn.block {
+  width: 100%;
+}
+
+/* Metin kutusu, açılır liste ve çok satırlı alanların ortak stili */
+input,
+select,
+textarea {
+  width: 100%;
+  padding: 9px 11px;
+  border-radius: 8px;
+  border: 1px solid var(--border-color);
+  background-color: var(--bg-input);
+  color: var(--text-primary);
+  font-size: 0.92rem;
+}
+
+/* Form etiketlerini dikey hizalar ve alt boşluk bırakır */
+label {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  font-size: 0.86rem;
+  font-weight: 600;
+  margin-bottom: 10px;
+}
+
+/* Kart ve panel bileşenlerinin ortak çerçeve, arka plan ve köşe yuvarlama stili */
+.card,
+.stat,
+.item,
+.modal,
+.summary,
+.invoice,
+.table-wrap {
+  background-color: var(--bg-card);
+  color: var(--text-primary);
+  border: 1px solid var(--border-color);
+  border-radius: 10px;
+}
+
+/* Kart, liste öğesi, özet ve fatura kutularının iç boşluğu */
+.card,
+.item,
+.summary,
+.invoice {
+  padding: 14px;
+}
+
+/* Üst gezinme/bilgi çubuğu (topbar) düzeni */
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding: 14px 20px;
+  background-color: var(--bg-surface);
+  border-bottom: 1px solid var(--border-color);
+}
+
+/* Sekme menüsü çubuğu */
+.tabs {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  padding: 10px 20px;
+  background-color: var(--bg-surface);
+  border-bottom: 1px solid var(--border-color);
+}
+
+/* Tek bir sekme butonunun görünümü */
+.tab {
+  padding: 8px 14px;
+  border-radius: 8px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--text-secondary);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+/* Aktif seçili sekme butonu */
+.tab.active {
+  background-color: var(--bg-card);
+  color: var(--text-primary);
+  border-color: var(--border-color);
+}
+
+/* Ana içerik kapsayıcısı (maksimum genişlik ve ortalanmış yerleşim) */
+main {
+  padding: 20px;
+  max-width: 1320px;
+  margin: 0 auto;
+}
+
+/* Görünüm bölümleri varsayılan olarak gizlidir */
+.view {
+  display: none;
+}
+
+/* Aktif görünüm bölümü ekranda gösterilir */
+.view.active {
+  display: block;
+}
+
+/* Görünüm başlık satırı düzeni */
+.view-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+/* İstatistik kartlarının duyarlı grid düzeni */
+.stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 14px;
+  margin-bottom: 18px;
+}
+
+/* Tek istatistik kartı iç boşluğu */
+.stat {
+  padding: 16px;
+}
+
+/* İstatistik kartındaki ana sayısal değer stili */
+.stat-value {
+  font-size: 1.35rem;
+  font-weight: 700;
+  margin-top: 4px;
+}
+
+/* Son 4 aylık ciro paneli dış kutusu */
+.revenue-4m-section {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-color);
+  border-radius: 10px;
+  padding: 14px;
+  margin-bottom: 16px;
+}
+
+/* Son 4 aylık ciro başlık ve toplam satırı */
+.revenue-4m-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+/* Son 4 aylık ciro başlık yazısı */
+.revenue-4m-header h3 {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 800;
+  color: var(--text-primary);
+}
+
+/* Son 4 aylık genel toplam tutar metni */
+.revenue-4m-total {
+  font-size: 1rem;
+  font-weight: 800;
+  color: #2563eb;
+}
+
+/* 4 sütunlu aylık ciro kart ızgarası */
+.revenue-4m-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(120px, 1fr));
+  gap: 10px;
+}
+
+/* 768px altı ekranlarda aylık ciro kartlarını 2 sütuna düşürür */
+@media (max-width: 768px) {
+  .revenue-4m-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* Tek bir ayın ciro kartı */
+.rev-month-card {
+  background-color: var(--bg-input);
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  padding: 10px 12px;
+}
+
+/* Ay adı etiketi */
+.rev-month-name {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--text-secondary);
+  margin-bottom: 4px;
+}
+
+/* Ayın ciro tutarı */
+.rev-month-val {
+  font-size: 0.98rem;
+  font-weight: 800;
+  color: var(--text-primary);
+  margin-bottom: 4px;
+}
+
+/* Önceki aya göre yüzde fark metni */
+.rev-diff {
+  font-size: 0.76rem;
+  font-weight: 700;
+}
+
+/* Ciro artışı (yeşil) */
+.rev-diff.up {
+  color: #15803d;
+}
+
+/* Ciro düşüşü (kırmızı) */
+.rev-diff.down {
+  color: #dc2626;
+}
+
+/* Değişimsiz / başlangıç durumu rengi */
+.rev-diff.neutral {
+  color: var(--text-secondary);
+}
+
+/* Ana panel: kamera kutusu ile yan butonları yan yana hizalayan satır */
+.camera-stage-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 24px;
+  margin-bottom: 18px;
+}
+
+/* Kamera video/görüntü kutusu boyutları ve taşma kesimi */
+.camera-wide-box,
+.camera-box-square {
+  width: 600px;
+  max-width: 600px;
+  aspect-ratio: 16 / 10;
+  flex-shrink: 0;
+  overflow: hidden;
+  border-radius: 10px;
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-color);
+  margin-bottom: 0;
+}
+
+/* Kamera kutusu içindeki img/video/canvas elemanlarının kutuyu doldurmasını sağlar */
+.camera-wide-video,
+.camera-box-square img,
+.camera-box-square video,
+.camera-box-square canvas {
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  max-height: none;
+  object-fit: cover;
+  display: block;
+  border-radius: 10px;
+  background-color: var(--bg-surface);
+}
+
+/* Kamera yanındaki aksiyon butonları sütunu */
+.camera-side-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 100px;
+  width: 260px;
+  min-width: 260px;
+}
+
+/* Kamera yanındaki butonların boyut ve dolgu ayarları */
+.camera-side-actions .btn {
+  width: 200%;
+  padding: 15px 20px;
+  font-size: 1rem;
+  border-radius: 10px;
+}
+
+/* Binek ve Kamyon giriş butonları grubu */
+.entry-split-group {
+  display: flex;
+  flex-direction: column;
+  gap: 120px;
+}
+
+/* Veri setinden plaka tara butonunun üst boşluğu */
+#anpr-btn {
+  margin-top: 60px;
+}
+
+/* Tek satırda yatay kaydırılabilir kompakt filtre satırı stili */
+.inline-filters-row {
+  display: flex !important;
+  flex-direction: row !important;
+  flex-wrap: nowrap !important;
+  align-items: flex-end !important;
+  gap: 8px !important;
+  width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  padding-bottom: 4px;
+}
+
+/* Kompakt filtre satırındaki etiket/kutu genişlikleri */
+.inline-filters-row > label,
+.inline-filters-row .compact-filter-label {
+  display: flex !important;
+  flex-direction: column !important;
+  flex: 1 1 120px !important;
+  min-width: 110px !important;
+  max-width: 175px !important;
+  margin-bottom: 0 !important;
+  font-size: 0.76rem !important;
+  gap: 3px !important;
+  flex-shrink: 0;
+}
+
+/* Kompakt filtre kontrol elemanlarının yüksekliği ve puntoları */
+.inline-filters-row input,
+.inline-filters-row select,
+.inline-filters-row .compact-filter-control {
+  width: 100% !important;
+  padding: 6px 8px !important;
+  font-size: 0.82rem !important;
+  height: 32px;
+}
+
+/* Kompakt filtre satırındaki butonlar */
+.inline-filters-row > button {
+  flex: 0 0 auto !important;
+  white-space: nowrap !important;
+  height: 32px;
+  padding: 0 10px !important;
+  font-size: 0.8rem !important;
+}
+
+/* Kat planı (#grid): 10 sütunlu tek birleşik slot ızgarası */
+#grid.slot-unified-grid {
+  display: grid;
+  grid-template-columns: repeat(10, minmax(0, 1fr));
+  gap: 10px;
+  width: 100%;
+  margin: 16px 0;
+  padding: 16px;
+  background-color: var(--bg-surface);
+  border: 1.5px solid var(--border-color);
+  border-radius: 12px;
+}
+
+/* Tek park slotu kare kutusu */
+.slot-unified-grid .slot {
+  aspect-ratio: 1 / 1;
+  width: 100%;
+  min-width: 0;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  border-radius: 10px;
+  border: 1.5px solid var(--border-color);
+  padding: 6px;
+  text-align: center;
+  user-select: none;
+  transition: transform 0.12s ease;
+}
+
+/* Boş slot görünümü ve tıklanabilir imleci */
+.slot-unified-grid .slot.free {
+  background-color: var(--slot-free-bg);
+  border-color: var(--slot-free-border);
+  color: var(--slot-free-text);
+  cursor: pointer;
+}
+
+/* Boş slot üzerine gelindiğinde hafif büyütme efekti */
+.slot-unified-grid .slot.free:hover {
+  transform: scale(1.04);
+}
+
+/* Dolu slot görünümü */
+.slot-unified-grid .slot.occupied {
+  background-color: var(--slot-occ-bg);
+  border-color: var(--slot-occ-border);
+  color: var(--slot-occ-text);
+  cursor: default;
+}
+
+/* Slot kodu (örneğin A-1) metin stili */
+.slot-unified-grid .slot-code {
+  font-weight: 700;
+  font-size: 0.92rem;
+  line-height: 1.15;
+}
+
+/* Slot durum/plaka metni (sığmazsa üç nokta ile kısaltılır) */
+.slot-unified-grid .slot-state {
+  font-size: 0.72rem;
+  font-weight: 600;
+  margin-top: 3px;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Tablo taşmalarında yatay kaydırma sarmalayıcısı */
+.table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+/* Veri tablosu genel düzeni */
+.data-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+/* Tablo başlık ve hücre dolgu/kenarlık/renk ayarları */
+.data-table th,
+.data-table td {
+  padding: 10px 12px;
+  text-align: left;
+  border-bottom: 1px solid var(--border-color);
+  color: var(--text-primary);
+}
+
+/* Tablo satırı üzerine gelindiğinde hücre arka planını vurgular */
+.data-table tr:hover td {
+  background-color: var(--bg-hover);
+}
+
+/* Tabloda kayıt bulunamadığında gösterilen boş durum hücresi */
+.table-empty {
+  text-align: center;
+  color: var(--text-secondary);
+  padding: 20px;
+}
+
+/* Dikey liste kapsayıcısı */
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+/* Liste içindeki tek satır öğe */
+.item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+/* Liste öğesindeki orta metin alanının kalan genişliği almasını sağlar */
+.item-body {
+  flex: 1;
+}
+
+/* Etiket / rozet (badge) görünümü */
+.badge {
+  display: inline-block;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-color);
+}
+
+/* Modal penceresinin arkasındaki karartılmış tam ekran katmanı */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.65);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  z-index: 1000;
+}
+
+/* Modal pencere kutusu */
+.modal {
+  width: min(100%, 480px);
+  max-height: 90vh;
+  overflow-y: auto;
+  padding: 20px;
+}
+
+/* Modal altındaki aksiyon butonlarının sağa yaslı yerleşimi */
+.modal-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 14px;
+}
+
+/* Sağ altta beliren bildirim (toast) kutusu */
+.toast {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  padding: 12px 16px;
+  border-radius: 8px;
+  background-color: #16a34a;
+  color: #ffffff;
+  font-size: 0.9rem;
+  font-weight: 600;
+  line-height: 1.4;
+  z-index: 2000;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25);
+}
+
+/* Hata bildirimleri için kırmızı toast arka planı */
+.toast.error {
+  background-color: #dc2626;
+  color: #ffffff;
+}
+
+/* Giriş ekranı sayfa gövdesi (Nude degrade arka plan ve ortalı yerleşim) */
+.login-body {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  background: linear-gradient(135deg, var(--nude-bg-start) 0%, var(--nude-bg-end) 100%);
+  color: var(--nude-text);
+}
+
+/* Giriş ekranındaki form kartı */
+.login-card {
+  width: min(100%, 410px);
+  background: linear-gradient(180deg, var(--nude-card-bg) 0%, var(--nude-surface) 100%);
+  border: 1px solid var(--nude-border);
+  border-radius: 16px;
+  padding: 24px 22px;
+  color: var(--nude-text);
+  box-shadow: 0 14px 32px rgba(74, 48, 32, 0.14);
+}
+
+/* Giriş kartı ana başlığı */
+.login-title-center {
+  text-align: center;
+  margin-top: 0;
+  margin-bottom: 18px;
+  color: var(--nude-text);
+  font-size: 1.45rem;
+  letter-spacing: 0.2px;
+}
+
+/* Giriş kartı etiket metinleri */
+.login-card label {
+  color: var(--nude-muted);
+  font-size: 0.78rem;
+  letter-spacing: 0.4px;
+}
+
+/* Giriş kartı input alanları */
+.login-card input {
+  background-color: var(--nude-input-bg);
+  border-color: var(--nude-border);
+  color: var(--nude-text);
+}
+
+/* Giriş kartı input odaklanma (focus) halkası */
+.login-card input:focus {
+  outline: none;
+  border-color: var(--nude-accent);
+  box-shadow: 0 0 0 3px rgba(181, 124, 94, 0.18);
+}
+
+/* Personel / Yönetici rol seçici sekme kapsayıcısı */
+.role-tabs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-bottom: 16px;
+  padding: 4px;
+  border-radius: 12px;
+  background-color: var(--nude-surface);
+  border: 1px solid var(--nude-border);
+}
+
+/* Tek rol sekmesi butonu */
+.role-tab {
+  padding: 8px;
+  border-radius: 8px;
+  border: 1px solid transparent;
+  background-color: transparent;
+  color: var(--nude-text);
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+/* Seçili aktif rol sekmesi */
+.role-tab.active {
+  background-color: var(--nude-accent);
+  border-color: var(--nude-accent);
+  color: #ffffff;
+}
+
+/* Giriş kartı ana (submit) butonu */
+.login-card .btn.primary {
+  background-color: var(--nude-accent);
+  border-color: var(--nude-accent);
+  color: #ffffff;
+}
+
+/* Giriş kartı ana butonu hover hali */
+.login-card .btn.primary:hover {
+  background-color: var(--nude-accent-hover);
+  border-color: var(--nude-accent-hover);
+}
+
+/* Giriş kartı ikincil butonları */
+.login-card .btn:not(.primary) {
+  background-color: var(--nude-card-bg);
+  border-color: var(--nude-border);
+  color: var(--nude-text);
+}
+
+/* Giriş kartı ikincil butonları hover hali */
+.login-card .btn:not(.primary):hover {
+  background-color: var(--nude-surface);
+}
+
+/* Giriş kartı soluk metin rengi */
+.login-card .muted {
+  color: var(--nude-muted);
+}
+
+/* Hızlı test doldurma ayırıcı alanı */
+.quick {
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px solid var(--nude-border);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+/* Form ve giriş hata mesajı rengi */
+.error {
+  color: #dc2626;
+  font-size: 0.85rem;
+  margin-bottom: 10px;
+}
+
+/* 900px altı tablet/küçük ekranlarda kamera ve butonları dikey sıralar */
+@media (max-width: 900px) {
+  .camera-stage-row {
+    flex-direction: column;
+  }
+
+  .camera-wide-box,
+  .camera-box-square {
+    width: 100%;
+    max-width: 340px;
+  }
+
+  .camera-side-actions {
+    width: 100%;
+    min-width: 0;
+  }
+}
+
+/* 768px altı mobil ekran düzenlemeleri */
+@media (max-width: 768px) {
+  main {
+    padding: 12px;
+  }
+
+  .topbar {
+    padding: 12px 14px;
+    gap: 10px;
+  }
+
+  .tabs {
+    padding: 8px 12px;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .tab {
+    flex: 0 0 auto;
+    padding: 7px 12px;
+    font-size: 0.85rem;
+    white-space: nowrap;
+  }
+
+  .stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  .stat {
+    padding: 12px;
+  }
+
+  .stat-value {
+    font-size: 1.15rem;
+  }
+
+  .data-table th,
+  .data-table td {
+    padding: 8px 9px;
+    font-size: 0.82rem;
+    white-space: nowrap;
+  }
+
+  .item {
+    flex-wrap: wrap;
+    align-items: flex-start;
+  }
+
+  .modal {
+    padding: 16px;
+    border-radius: 12px;
+  }
+
+  .modal-actions {
+    flex-wrap: wrap;
+  }
+
+  .toast {
+    left: 12px;
+    right: 12px;
+    bottom: 12px;
+    text-align: center;
+  }
+}
+
+/* 640px altı dar mobil ekranlarda slot ızgarasını 5 sütuna düşürür */
+@media (max-width: 640px) {
+  #grid.slot-unified-grid {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 6px;
+    padding: 10px;
+  }
+
+  .slot-unified-grid .slot-code {
+    font-size: 0.78rem;
+  }
+
+  .slot-unified-grid .slot-state {
+    font-size: 0.64rem;
+  }
+
+  .login-card {
+    padding: 20px 16px;
+  }
+}
+
+/* Araçlar ve Faturalar ekranlarındaki filtre kutusunu tek satırda hizalar */
+.filter-box {
+  display: flex !important;
+  flex-direction: row !important;
+  flex-wrap: nowrap !important;
+  align-items: flex-end !important;
+  gap: 10px !important;
+  padding: 12px 14px !important;
+  margin-bottom: 14px !important;
+  overflow-x: auto !important;
+  -webkit-overflow-scrolling: touch;
+}
+
+/* Filtre kutusu içindeki input/select grubu */
+.filter-box .filter-grid {
+  display: flex !important;
+  flex-direction: row !important;
+  flex-wrap: nowrap !important;
+  align-items: flex-end !important;
+  gap: 10px !important;
+  flex: 1 1 auto !important;
+  margin: 0 !important;
+}
+
+/* Her bir filtre alanının genişlik sınırları */
+.filter-box .filter-grid > div {
+  display: flex !important;
+  flex-direction: column !important;
+  flex: 1 1 145px !important;
+  min-width: 135px !important;
+  max-width: 250px !important;
+  margin: 0 !important;
+}
+
+/* Filtre etiketlerinin tek satır kalmasını sağlar */
+.filter-box .filter-grid label {
+  font-size: 0.8rem !important;
+  margin-bottom: 4px !important;
+  white-space: nowrap !important;
+}
+
+/* Filtre input ve select kutularının boyutu */
+.filter-box .filter-grid input,
+.filter-box .filter-grid select {
+  width: 100% !important;
+  height: 50px !important;
+  padding: 5px 8px !important;
+  font-size: 1rem !important;
+}
+
+/* Filtre yanındaki aksiyon butonları grubu */
+.filter-box > .row {
+  display: flex !important;
+  flex-direction: row !important;
+  flex-wrap: nowrap !important;
+  align-items: center !important;
+  gap: 8px !important;
+  margin: 0 !important;
+  flex: 0 0 auto !important;
+}
+
+/* Filtre yanındaki butonların yüksekliği ve metin sarma ayarı */
+.filter-box > .row button {
+  height: 34px !important;
+  padding: 0 13px !important;
+  font-size: 0.84rem !important;
+  white-space: nowrap !important;
+}
+
+/* Personel rolü seçili login ekranı nude paleti (mavi vurgu) */
+:root body.login-body[data-login-role="personel"],
+[data-theme="light"] body.login-body[data-login-role="personel"] {
+  --nude-bg-start: #f5ede2;
+  --nude-bg-end: #e3d2be;
+  --nude-card-bg: #F8FAFC;
+  --nude-surface: #F8FAFC;
+  --nude-border: #d2baa0;
+  --nude-text: #0c0907;
+  --nude-muted: #0a0908;
+  --nude-accent: #2e94f3;
+  --nude-accent-hover: #2e94f3;
+}
+
+/* Koyu temada da personel login ekranı nude paletini korur */
+[data-theme="dark"] body.login-body[data-login-role="personel"] {
+  --nude-bg-start: #f5ede2;
+  --nude-bg-end: #e3d2be;
+  --nude-card-bg: #F8FAFC;
+  --nude-surface: #F8FAFC;
+  --nude-border: #d2baa0;
+  --nude-text: #0c0907;
+  --nude-muted: #0a0908;
+  --nude-accent: #2e94f3;
+  --nude-accent-hover: #2e94f3;
+}
+
+/* Yönetici (admin) rolü seçili login ekranı nude paleti (turuncu vurgu) */
+:root body.login-body[data-login-role="admin"],
+[data-theme="light"] body.login-body[data-login-role="admin"] {
+  --nude-bg-start: #f5ede2;
+  --nude-bg-end: #e3d2be;
+  --nude-card-bg: #F8FAFC;
+  --nude-surface: #F8FAFC;
+  --nude-border: #d2baa0;
+  --nude-text: #0c0907;
+  --nude-muted: #0c0907;
+  --nude-accent: #fb9840;
+  --nude-accent-hover: #fb9840;
+}
+
+/* Koyu temada da admin login ekranı nude paletini korur */
+[data-theme="dark"] body.login-body[data-login-role="admin"] {
+  --nude-bg-start: #f5ede2;
+  --nude-bg-end: #e3d2be;
+  --nude-card-bg: #F8FAFC;
+  --nude-surface: #F8FAFC;
+  --nude-border: #d2baa0;
+  --nude-text: #0c0907;
+  --nude-muted: #0c0907;
+  --nude-accent: #fb9840;
+  --nude-accent-hover: #fb9840;
+}
+
+/* Giriş butonunu alt ayırıcı çizgiye yaklaştırır */
+.login-card #login-btn {
+  margin-top: 30px;
+}
+
+/* Araçlar ve Faturalar ekranlarında başlık ve tablo başlıkları dışındaki yazıları ince yapar */
+#view-vehicles *:not(h1):not(h2):not(h3):not(h4):not(h5):not(h6):not(.view-head):not(.view-head *):not(thead):not(thead *):not(th),
+#view-invoices *:not(h1):not(h2):not(h3):not(h4):not(h5):not(h6):not(.view-head):not(.view-head *):not(thead):not(thead *):not(th) {
+  font-weight: 400 !important;
+}
+
+/* Tablo başlıklarını (th) kalın ve belirgin yapar */
+#view-vehicles .data-table thead th,
+#view-invoices .data-table thead th,
+.data-table thead th {
+  font-weight: 800 !important;
+  color: #010a09 !important;
+  background-color: #eff6ff !important;
+  border-bottom: 2px solid #010a09 !important;
+}
+
+/* İlk 5 sütun başlığı için renk kuralı */
+#view-vehicles .data-table thead th:nth-child(1),
+#view-invoices .data-table thead th:nth-child(1) {
+  color: #010a09 !important;
+}
+
+#view-vehicles .data-table thead th:nth-child(2),
+#view-invoices .data-table thead th:nth-child(2) {
+  color: #010a09 !important;
+}
+
+#view-vehicles .data-table thead th:nth-child(3),
+#view-invoices .data-table thead th:nth-child(3) {
+  color: #010a09 !important;
+}
+
+#view-vehicles .data-table thead th:nth-child(4),
+#view-invoices .data-table thead th:nth-child(4) {
+  color: #010a09 !important;
+}
+
+#view-vehicles .data-table thead th:nth-child(5),
+#view-invoices .data-table thead th:nth-child(5) {
+  color: #010a09 !important;
+}
+
+/* Koyu temada tablo başlıklarının arka plan, kenarlık ve yazı rengi */
+[data-theme="dark"] #view-vehicles .data-table thead th,
+[data-theme="dark"] #view-invoices .data-table thead th,
+[data-theme="dark"] .data-table thead th {
+  background-color: #1e293b !important;
+  border-bottom: 2px solid #60a5fa !important;
+  color: #93c5fd !important;
+}
+
+/* Kamera başlığı ve video kutusunu dikey tutan sütun */
+.camera-column {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  flex-shrink: 0;
+}
+
+/* Kamera başlığı hizalama ve boşluğu */
+.camera-title {
+  margin: 0 0 8px 0;
+  text-align: left;
+}
+
+/* Masaüstünde ANPR ve araç giriş butonlarının genişlik ve sol kaydırma ayarı */
+.camera-side-actions #anpr-btn,
+.camera-side-actions .entry-split-group .btn {
+  width: 500px !important;
+  min-width: 500px !important;
+  max-width: 500px !important;
+  flex: none !important;
+  margin-left: 60px !important;
+}
+
+/* Masaüstünde kamera kutusunun sabit genişlik ve yüksekliği */
+.camera-wide-box,
+.camera-box-square {
+  width: 700px !important;
+  max-width: 700px !important;
+  aspect-ratio: auto !important;
+  height: 375px !important;
+}
+
+/* 900px altı ekranlarda kamera kutusunu küçültüp butonları tam genişliğe hizalar */
+@media (max-width: 900px) {
+  .camera-stage-row {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 12px;
+  }
+
+  .camera-stage-row .camera-column,
+  .camera-stage-row .camera-wide-box,
+  .camera-stage-row .camera-box-square {
+    width: 100% !important;
+    max-width: 320px !important;
+    height: auto !important;
+    aspect-ratio: 16 / 10 !important;
+  }
+
+  .camera-stage-row .camera-side-actions {
+    width: 100% !important;
+    min-width: 0 !important;
+    gap: 10px !important;
+  }
+
+  .camera-stage-row .entry-split-group {
+    gap: 10px !important;
+  }
+
+  .camera-stage-row #anpr-btn {
+    margin-top: 0 !important;
+  }
+
+  .camera-stage-row .camera-side-actions .btn,
+  .camera-stage-row .camera-side-actions #anpr-btn,
+  .camera-stage-row .camera-side-actions .entry-split-group .btn {
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+    margin-left: 0 !important;
+    padding: 12px 14px;
+  }
+}

@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<!-- Sayfanın dilini Türkçe olarak belirtir -->
+<html lang="tr">
+<head>
+  <!-- Karakter kodlamasını UTF-8 (Türkçe karakter desteği) yapar -->
+  <meta charset="UTF-8">
+  <!-- Mobil ve farklı ekran boyutlarına göre ölçekleme ayarını yapar -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- Tarayıcı sekmesinde görünecek başlık -->
+  <title>NetPark</title>
+  <!-- Genel arayüz ve giriş ekranı CSS dosyasını bağlar -->
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<!-- Giriş ekranına özel yerleşim/tema sınıfı taşıyan sayfa gövdesi -->
+<body class="login-body">
+  <!-- Ortalanmış giriş kartı kapsayıcısı -->
+  <div class="card login-card">
+    <!-- Uygulama başlığı -->
+    <h1 class="login-title-center">NetPark</h1>
+
+    <!-- Personel ve Yönetici girişi arasında geçiş sağlayan rol sekmeleri -->
+    <div class="role-tabs">
+      <button type="button" class="role-tab active" data-role="personel">Personel</button>
+      <button type="button" class="role-tab" data-role="admin">Yönetici</button>
+    </div>
+
+    <!-- Kullanıcı adı ve şifre giriş formu -->
+    <form id="login-form">
+      <!-- Seçili role göre login.js tarafından metni güncellenen kullanıcı alanı etiketi -->
+      <label id="username-label" for="username">PERSONEL NUMARASI</label>
+      <!-- Kullanıcı adı / personel numarası giriş kutusu -->
+      <input id="username" autocomplete="username" placeholder="1001">
+
+      <!-- Şifre alanı etiketi -->
+      <label for="password">ŞİFRE</label>
+      <!-- Şifre giriş kutusu (karakterleri gizli gösterir) -->
+      <input id="password" type="password" autocomplete="current-password">
+
+      <!-- Giriş hatalarının gösterildiği alan (başlangıçta gizli) -->
+      <div id="login-error" class="error hidden"></div>
+
+      <!-- Formu gönderen ana giriş butonu -->
+      <button type="submit" id="login-btn" class="btn primary block">Personel Girişi Yap</button>
+    </form>
+
+    <!-- Test amaçlı örnek bilgileri tek tıkla dolduran hızlı doldurma bölümü -->
+    <div class="quick">
+      <span class="muted small">Hızlı Test Doldurma</span>
+      <div class="row center">
+        <button type="button" class="btn small" data-quick="personel">Personel</button>
+        <button type="button" class="btn small" data-quick="admin">Yönetici</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Backend API istek fonksiyonlarını yükler -->
+  <script src="js/api.js"></script>
+  <!-- Giriş ekranı olaylarını ve yönlendirmeyi yöneten betiği yükler -->
+  <script src="js/login.js"></script>
+</body>
+</html>
