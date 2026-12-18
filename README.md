@@ -1,28 +1,45 @@
-# Otopark Kontrol Otomasyonu - Web Arayüzü
+NetPark — Akıllı Otopark Otomasyon Sistemi
 
-Flutter kullanılmadan, saf HTML / CSS / JavaScript ile yazılmış arayüz.
-Backend (FastAPI, `backend/main.py`) değiştirilmeden bu arayüzle çalışır.
+NetPark, FastAPI, MySQL ve modern HTML/CSS/JavaScript kullanılarak geliştirilmiş; canlı plaka tanıma (ANPR), gerçek zamanlı slot takibi, dinamik ücretlendirme ve E-Arşiv fatura yönetimi sunan web tabanlı bir otopark otomasyon sistemidir.
 
-## Dosyalar
+Özellikler
 
-- `index.html`: giriş ekranı (personel / yönetici)
-- `dashboard.html`: panel, kroki, aktif araçlar, faturalar, finans
-- `css/style.css`: tüm görünüm
-- `js/api.js`: backend istekleri (`API_BASE` adresi burada)
-- `js/login.js`: giriş mantığı
-- `js/dashboard.js`: ekran ve iş mantığı
+Rol Bazlı Yetkilendirme (RBAC)
 
-## Çalıştırma
+Yönetici (Admin): Finansal raporlara, ciro analizlerine, saatlik tarife ayarlarına ve personel yönetimine tam erişim.
 
-1. Backend'i çalıştırın (`uvicorn main:app --reload --port 8000`).
-2. Bu klasörde basit bir sunucu başlatın:
-   ```
-   python -m http.server 5500
-   ```
-3. Tarayıcıda `http://localhost:5500` adresini açın.
+Personel: Araç giriş/çıkış işlemleri, aktif araçlar, kat planı (kroki), fatura görüntüleme ve yazdırma.
 
-`index.html` dosyasına çift tıklayarak da açabilirsiniz, ama ANPR görselleri ve
-bazı tarayıcılar için yerel sunucu kullanmak daha güvenilirdir.
+Canlı Plaka Tanıma (ANPR) & Veri Seti Tarama
 
-Backend farklı bir bilgisayarda çalışıyorsa `js/api.js` içindeki `API_BASE`
-değerini (ör. `http://192.168.1.10:8000/api`) değiştirin.
+Tarayıcı kamerası üzerinden anlık plaka algılama (araç parktaysa çıkış, değilse giriş ekranını otomatik açar).
+
+Veri setindeki hazır görsellerden plaka okuyup hızlı kayıt oluşturma.
+
+İnteraktif Kat Planı (Kroki)
+
+Tüm park slotlarını dolu/boş durumuna göre anlık görselleştirme ve boş slota tıklayarak doğrudan araç girişi yapma.
+
+Esnek Ücretlendirme & Faturalandırma
+
+%20 KDV kırılımlı E-Arşiv Fatura önizleme ve yazdırma desteği.
+
+Çoklu ödeme türü desteği: Kredi Kartı / POS, Nakit, FAST / Havale.
+
+Gelişmiş Filtreleme & Raporlama
+
+Aktif araçlar ve faturalar ekranlarında plaka, marka, araç türü, tarih, saat ve ödeme türüne göre anlık filtreleme.
+
+Günlük, haftalık, aylık, yıllık ve son 4 aylık ciro grafikleri.
+
+Tüm faturaları Excel uyumlu CSV (UTF-8) formatında dışa aktarma.
+
+Modern Arayüz
+
+Açık / Koyu tema (Dark Mode) desteği.
+
+ Kullanılan Teknolojiler
+ Backend : Python, FastAPI, SQLAlchemy
+ Veritabanı : MySQL (otopark_db) 
+ Frontend : HTML5, CSS3,  JavaScript
+ Görüntü İşleme: Canlı Kamera & ANPR / OCR Entegrasyonu
